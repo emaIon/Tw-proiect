@@ -1,8 +1,8 @@
 # Tw-proiect
 1. Informații generale despre proiect
 
-Nume provizoriu aplicație:
-ConferenceHub – platformă web pentru organizarea de conferințe științifice
+Nume aplicație:
+Conference Organizer – platformă web pentru organizarea de conferințe științifice
 
 Scop:
 Realizarea unei aplicații web de tip Single Page Application (SPA) pentru organizarea de conferințe științifice, care să permită:
@@ -21,9 +21,7 @@ Front-end SPA realizat în React.js, bazat pe componente.
 
 Back-end RESTful realizat în Node.js (Express.js).
 
-Bază de date relațională (PostgreSQL) accesată printr-un ORM (Prisma sau Sequelize – se va folosi unul dintre ele, în documentul de față vom nota generic „ORM”).
-
-Aplicația va fi versionată în Git și va fi deploy-uită pe un serviciu cloud (de ex. Render / Railway / Azure / AWS – va fi ales la implementare).
+Bază de date relațională (PostgreSQL)
 
 2. Actori și roluri
 
@@ -68,10 +66,6 @@ Sistemul trebuie să permită:
 
 Autentificare cu email și parolă.
 
-Resetare parolă (minim la nivel de mock – endpoint și flux definit; implementarea reală de email poate fi simplificată).
-
-După autentificare, utilizatorul va primi un token JWT, folosit pentru acces la API.
-
 Accesul la resurse este controlat în funcție de rol:
 
 Endpoint-uri dedicate pentru organizatori (creare conferințe, alocare revieweri).
@@ -93,8 +87,6 @@ Organizatorul curent devine „owner” al conferinței.
 Editare / ștergere conferință
 
 Organizatorul poate modifica detaliile conferinței.
-
-Ștergerea unei conferințe este permisă doar dacă nu are articole sau se definește un comportament clar (ex. arhivare).
 
 Alocare revieweri la conferință
 
@@ -181,8 +173,6 @@ Poate filtra după conferință și status (de făcut / completat / încheiat).
 Trimitere review
 
 Pentru fiecare articol alocat, reviewer-ul poate:
-
-da un scor (ex: 1–5),
 
 scrie comentarii pentru autor,
 
