@@ -1,0 +1,118 @@
+// Prisma schema – SQLite relational DB
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         String   @default("AUTHOR")
+  createdAt    DateTime @default(now())
+
+  // Relations
+  createdConferences    Conference[]          @relation("OrganizerConferences")
+  reviewerConferences   ConferenceReviewer[]
+  registrations         Registration[]
+  submissions           Submission[]
+  assignments           ReviewAssignment[]
+}
+
+model Conference {
+  id                 Int      @id @default(autoincrement())
+  title              String
+  acronym            String
+  location           String
+  startDate          DateTime
+  endDate            DateTime
+  submissionDeadline DateTime
+  createdAt          DateTime @default(now())
+
+  organizerId Int
+  organizer   User @relation("OrganizerConferences", fields: [organizerId], references: [id])
+
+  reviewers     ConferenceReviewer[]
+  registrations Registration[]
+  submissions   Submission[]
+}
+
+model ConferenceReviewer {
+  conferenceId Int
+  reviewerId   Int
+
+  conference Conference @relation(fields: [conferenceId], references: [id], onDelete: Cascade)
+  reviewer   User       @relation(fields: [reviewerId], references: [id], onDelete: Cascade)
+
+  @@id([conferenceId, reviewerId])
+}
+
+model Registration {
+  conferenceId Int
+  authorId     Int
+  createdAt    DateTime @default(now())
+
+  conference Conference @relation(fields: [conferenceId], references: [id], onDelete: Cascade)
+  author     User       @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  @@id([conferenceId, authorId])
+}
+
+model Submission {
+  id           Int      @id @default(autoincrement())
+  conferenceId Int
+  authorId     Int
+  title        String
+  abstract     String
+  doi          String?
+  status       String   @default("PENDING_REVIEW")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  conference Conference @relation(fields: [conferenceId], references: [id], onDelete: Cascade)
+  author     User       @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  versions    PaperVersion[]
+  assignments ReviewAssignment[]
+}
+
+model PaperVersion {
+  id               Int      @id @default(autoincrement())
+  submissionId     Int
+  versionNumber    Int
+  filePath         String
+  originalFileName String
+  createdAt        DateTime @default(now())
+
+  submission Submission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+
+  @@unique([submissionId, versionNumber])
+}
+
+model ReviewAssignment {
+  id           Int      @id @default(autoincrement())
+  submissionId Int
+  reviewerId   Int
+  createdAt    DateTime @default(now())
+
+  submission Submission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  reviewer   User       @relation(fields: [reviewerId], references: [id], onDelete: Cascade)
+  reviews    Review[]
+
+  @@unique([submissionId, reviewerId])
+}
+
+model Review {
+  id           Int      @id @default(autoincrement())
+  assignmentId Int
+  status       String
+  feedback     String
+  createdAt    DateTime @default(now())
+
+  assignment ReviewAssignment @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+}

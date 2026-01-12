@@ -1,0 +1,101 @@
+/* Basic responsive UI – no framework, just CSS */
+:root {
+  --bg: #0b1220;
+  --panel: #121b2e;
+  --panel2: #0f1729;
+  --text: #e8eefc;
+  --muted: #a8b3cf;
+  --accent: #7aa2ff;
+  --danger: #ff6b6b;
+  --ok: #3ddc97;
+  --warn: #ffd166;
+  --border: rgba(255,255,255,.10);
+  --shadow: 0 10px 30px rgba(0,0,0,.35);
+  --radius: 14px;
+  --max: 1100px;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: radial-gradient(1200px 600px at 20% 0%, #16244a 0%, var(--bg) 55%, #070b14 100%); color: var(--text); }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.container { max-width: var(--max); margin: 0 auto; padding: 18px; }
+.topbar {
+  position: sticky; top: 0; z-index: 10;
+  backdrop-filter: blur(10px);
+  background: rgba(11,18,32,.65);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner { max-width: var(--max); margin: 0 auto; padding: 14px 18px; display:flex; gap: 14px; align-items:center; justify-content: space-between; }
+.brand { display:flex; gap:10px; align-items:center; font-weight: 800; letter-spacing:.2px; }
+.brand-badge { width: 14px; height: 14px; border-radius: 5px; background: var(--accent); box-shadow: 0 0 0 4px rgba(122,162,255,.18); }
+
+.nav { display:flex; gap: 10px; align-items:center; flex-wrap: wrap; }
+.pill {
+  padding: 8px 12px; border: 1px solid var(--border); border-radius: 999px;
+  background: rgba(255,255,255,.04);
+}
+.pill strong { font-weight: 700; }
+.btn, button {
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,.05);
+  color: var(--text);
+  padding: 10px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform .03s ease, background .2s ease, border .2s ease;
+}
+.btn:hover, button:hover { background: rgba(255,255,255,.08); }
+.btn:active, button:active { transform: translateY(1px); }
+.btn.primary { background: rgba(122,162,255,.16); border-color: rgba(122,162,255,.35); }
+.btn.danger { background: rgba(255,107,107,.14); border-color: rgba(255,107,107,.35); }
+.btn.ok { background: rgba(61,220,151,.14); border-color: rgba(61,220,151,.35); }
+
+.grid { display:grid; gap: 14px; }
+.grid.two { grid-template-columns: 1fr 1fr; }
+@media (max-width: 900px) {
+  .grid.two { grid-template-columns: 1fr; }
+}
+
+.card {
+  background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.card .hd { padding: 14px 14px 0 14px; }
+.card .bd { padding: 14px; }
+.card .ft { padding: 0 14px 14px 14px; display:flex; gap:10px; flex-wrap: wrap; align-items:center; justify-content: flex-end; }
+.h1 { font-size: 22px; margin: 0; }
+.h2 { font-size: 16px; margin: 0; color: var(--muted); }
+
+.table { width: 100%; border-collapse: collapse; overflow: hidden; border-radius: 12px; }
+.table th, .table td { padding: 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+.table th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+.table tr:hover td { background: rgba(255,255,255,.03); }
+
+input, select, textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(0,0,0,.18);
+  color: var(--text);
+}
+textarea { min-height: 110px; resize: vertical; }
+label { display:block; margin-bottom: 6px; color: var(--muted); font-size: 13px; }
+.form-row { display:grid; gap: 10px; }
+
+.badge { display:inline-flex; align-items:center; gap: 6px; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--border); font-size: 12px; color: var(--muted); }
+.badge.ok { border-color: rgba(61,220,151,.35); color: #baf7df; background: rgba(61,220,151,.12); }
+.badge.warn { border-color: rgba(255,209,102,.35); color: #ffe9b6; background: rgba(255,209,102,.12); }
+.badge.danger { border-color: rgba(255,107,107,.35); color: #ffd0d0; background: rgba(255,107,107,.12); }
+
+.small { font-size: 12px; color: var(--muted); }
+.hr { height: 1px; background: var(--border); margin: 12px 0; }
